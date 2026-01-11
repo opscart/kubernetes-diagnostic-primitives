@@ -1,0 +1,63 @@
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Lab results - large files
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+*.mov
+
+# But keep example screenshots
+!labs/**/results/examples/*.png
+!labs/**/results/examples/*.jpg
+
+# Kubernetes configs
+kubeconfig
+*.kubeconfig
+
+# Secrets
+*.key
+*.pem
+*.crt
+secrets/
+.env
+
+# Build artifacts
+dist/
+build/
+*.pyc
+__pycache__/
+node_modules/
+
+# Data files
+*.csv
+*.json.gz
+*.tar.gz
+
+# Lab results - only keep documented runs
+labs/**/results/run-*/
+!labs/**/results/run-*/EXPERIMENT_SUMMARY.md

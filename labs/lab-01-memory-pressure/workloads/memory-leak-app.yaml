@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab01-test
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: memory-leak-test
+  namespace: lab01-test
+  labels:
+    app: memory-leak-test
+    experiment: lab01
+spec:
+  containers:
+  - name: memory-leak
+    image: polinux/stress:1.0.4
+    resources:
+      requests:
+        memory: "64Mi"
+      limits:
+        memory: "128Mi"
+    command: ["/bin/sh"]
+    args:
+      - -c
+      - |
+        echo "Container started at $(date)"
+        
+        # Check if this is a restart after OOMKill
+        if [ -f /tmp/oom-happened ]; then
+          echo "This is a restart after OOMKill. Staying healthy."
+          rm /tmp/oom-happened
+          sleep infinity
+          exit 0
+        fi
+        
+        echo "Waiting for trigger file /tmp/trigger-oom..."
+        while true; do
+          if [ -f /tmp/trigger-oom ]; then
+            echo "TRIGGER DETECTED! Marking OOM will happen..."
+            touch /tmp/oom-happened
+            echo "Running stress - this WILL cause OOMKill..."
+            exec stress --vm 1 --vm-bytes 200M --timeout 60s
+          fi
+          sleep 1
+        done
+  restartPolicy: Always
